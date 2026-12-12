@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Carrom</title>
+<title>Carrom - Play Free Carrom Game Online</title>
+<meta name="description" content="Play carrom free in your browser against the computer or with friends. Rules, tips and no download needed.">
 <!-- Google AdSense: site verification + ad code. When your site is live and approved, delete the data-adbreak-test line. -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2742278117330941" crossorigin="anonymous" data-ad-client="ca-pub-2742278117330941" data-adbreak-test="on"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 30%,#2b2540 0%,#121018 75%);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;user-select:none}
-#app{display:flex;flex-direction:column;align-items:center;height:100dvh;padding:6px 6px 0}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 30%,#2b2540 0%,#121018 75%);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;user-select:none}
+#app{display:flex;flex-direction:column;align-items:center;height:calc(100dvh - 50px);padding:6px 6px 0}
 #hud{font-size:14px;font-weight:700;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:4px 0}
 #hud span{background:linear-gradient(180deg,#3a3350,#252036);border:1px solid #4b4466;border-radius:20px;padding:5px 12px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 #hud span.on{border-color:#ffd166;box-shadow:0 0 0 2px rgba(255,209,102,.55),0 2px 6px rgba(0,0,0,.4);background:linear-gradient(180deg,#5a4a1e,#3a2f12)}
@@ -22,7 +23,10 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 30%,#2b2
 .btn.alt{background:linear-gradient(180deg,#3a3350,#2a243d);box-shadow:0 3px 0 #1a1628,0 5px 10px rgba(0,0,0,.35)}
 .btn.gold{background:linear-gradient(180deg,#ffd34d,#e8a317);color:#3a2500;box-shadow:0 3px 0 #a56d00,0 5px 10px rgba(0,0,0,.35)}
 .btn:disabled{opacity:.4}
-#banner{position:fixed;bottom:0;left:0;right:0;height:50px;background:#1c1828;color:#777;font-size:12px;display:flex;align-items:center;justify-content:center;border-top:1px solid #3a3350}
+#links{height:50px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;background:#1c1828;border-top:1px solid #3a3350;font-size:13px}
+#links a,#info a{color:#ffd166}
+#info{max-width:700px;margin:0 auto;padding:16px;line-height:1.7;color:#e6e2f5;user-select:text}
+#info h1{font-size:22px}#info h2{font-size:18px}
 .ov{position:fixed;inset:0;background:rgba(5,3,12,.8);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
 #adov{z-index:20;background:#000}
 .box{background:linear-gradient(180deg,#2d2742,#1f1b30);border:1px solid #4b4466;border-radius:20px;padding:20px 18px;width:100%;max-width:370px;max-height:92dvh;overflow:auto;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.6)}
@@ -50,7 +54,15 @@ html,body{margin:0;height:100%;background:radial-gradient(circle at 50% 30%,#2b2
     <button class="btn alt" id="menuBtn">☰</button>
   </div>
 </div>
-<div id="banner">Banner ad placeholder (test) — a real banner ad will appear here</div>
+<nav id="links"><a href="how-to-play.html">How to Play</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></nav>
+<main id="info">
+<h1>Play Carrom Online</h1>
+<p>Carrom is a tabletop game where you flick a striker to send coins into the four corner pockets. This free version runs in your browser, so there is nothing to download and no account to create.</p>
+<h2>Ways to play</h2>
+<p>Play against the computer and move up through the levels, or play with friends on the same device. Coins you win can unlock new board themes.</p>
+<p>Use the Striker slider to place your striker, then drag backwards on the board to aim and release to shoot. A medium shot is often more accurate than a very hard one.</p>
+<p>Want the full rules and tips? Read <a href="how-to-play.html">How to Play Carrom</a>.</p>
+</main>
 <div class="ov" id="modal"><div class="box" id="mbox"></div></div>
 <div class="ov" id="adov"><div class="box"><div class="big">📺</div><p id="adtxt"></p><div class="big" id="adcnt"></div><p style="font-size:12px">(This is a test ad)</p></div></div>
 
@@ -110,7 +122,7 @@ function initAds(){
   window.adsbygoogle=window.adsbygoogle||[];
   window.adBreak=window.adConfig=function(o){window.adsbygoogle.push(o)};
   window.adConfig({preloadAdBreaks:"on",sound:"on"});
-  if(ADS_CONFIG.bannerSlot){
+  if(ADS_CONFIG.bannerSlot&&$("banner")){
     $("banner").innerHTML='<ins class="adsbygoogle" style="display:block;width:100%;height:50px" data-ad-client="'+ADS_CONFIG.publisherId+'" data-ad-slot="'+ADS_CONFIG.bannerSlot+'"></ins>';
     try{window.adsbygoogle.push({})}catch(e){}
   }
@@ -118,14 +130,14 @@ function initAds(){
 const Ads={
   /* full-screen ad after each finished game */
   interstitial(cb){
-    if(!realAds)return adShow("Advertisement",2,cb);
+    if(!realAds)return cb();
     let done=false;const fin=()=>{if(done)return;done=true;adOpen=false;cb()};
     adBreak({type:"next",name:"game-over",beforeAd:()=>{adOpen=true},afterAd:()=>{adOpen=false},adBreakDone:fin});
     setTimeout(()=>{if(!adOpen)fin()},4000);
   },
   /* rewarded video: the reward is given only if the video was really watched */
   rewarded(cb){
-    if(!realAds)return adShow("Watch the full video to get your reward",4,cb);
+    if(!realAds)return cb();
     let viewed=false,done=false;
     adBreak({type:"reward",name:"reward",
       beforeReward:show=>show(),
@@ -354,7 +366,7 @@ function multiResult(winTeam,names){
 function resultModal(win,earn,doubled){
   modal(`<div class="big">${win?"🏆":"😔"}</div><h2>${win?"You Win!":"Better luck next time"}</h2>
   <p>Your score: <b>${sc.w}</b> · Computer: <b>${sc.b}</b><br>Reward: 🪙 ${earn}${doubled?" (doubled!)":""}</p>
-  ${win&&!doubled?`<button class="btn gold" onclick="doubleCoins(${earn})">📺 Watch a video to double coins</button>`:""}
+  ${realAds&&win&&!doubled?`<button class="btn gold" onclick="doubleCoins(${earn})">📺 Watch a video to double coins</button>`:""}
   <button class="btn" onclick="startGame('ai')">${win?"▶ Next Level "+SV.level:"🔁 Play Again"}</button>
   <button class="btn alt" onclick="shareScore()">📤 Share my score</button>
   <button class="btn alt" onclick="menu()">☰ Menu</button>`);
@@ -378,7 +390,7 @@ function howto(){
    <div>3️⃣ <b>Win</b> – pocket all coins of your colour (<b>White</b> or <b>Black</b>) before the other side does.</div>
    <div>⭐ Own coin <b>+10</b> and you shoot again · Queen (red) <b>+50</b> · Striker in a pocket = foul <b>−10</b></div>
    <div>🤖 <b>vs Computer</b> – beat the Computer and climb levels.<br>👥 <b>2 Players</b> – take turns on one phone.<br>👨‍👩‍👧‍👦 <b>4 Players</b> – two teams of two. Partners sit opposite and share a colour. Turns go clockwise: bottom → left → top → right. The board turns to face the player whose turn it is (you can switch this off in the menu).</div>
-   <div>💡 Stuck? Tap <b>Hint</b> (watch a short video) to see a good shot.</div>
+   <div>💡 Stuck? Tap <b>Hint</b> to see a good shot.</div>
   </div>
   <button class="btn gold" onclick="finishIntro()">Got it, let's play!</button>`);
 }
@@ -420,12 +432,12 @@ function shop(){
     h+=`<div class="row"><span><b>${t.n}</b></span>`+
       (SV.theme===i?`<span>✓ Active</span>`:own?`<button class="btn" onclick="setTheme(${i})">Use</button>`:`<button class="btn gold" onclick="buyTheme(${i})">🪙 ${t.cost}</button>`)+`</div>`;
   });
-  h+=`<button class="btn alt" onclick="freeCoins()">📺 Watch a video, get 🪙 50</button><button class="btn alt" onclick="menu()">← Back</button>`;
+  h+=(realAds?`<button class="btn alt" onclick="freeCoins()">📺 Watch a video, get 🪙 50</button>`:"")+`<button class="btn alt" onclick="menu()">← Back</button>`;
   modal(h);
 }
 function setTheme(i){SV.theme=i;save();shop()}
 function buyTheme(i){
-  if(SV.coins<THEMES[i].cost){alert("Not enough coins. Win games or watch a video to earn more!");return}
+  if(SV.coins<THEMES[i].cost){alert("Not enough coins. Win games to earn more!");return}
   SV.coins-=THEMES[i].cost;SV.owned.push(i);SV.theme=i;save();hud();shop();
 }
 function freeCoins(){Ads.rewarded(()=>{SV.coins+=50;save();hud();shop()})}
