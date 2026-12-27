@@ -28,7 +28,6 @@ html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 30%,
 #info{max-width:700px;margin:0 auto;padding:16px;line-height:1.7;color:#e6e2f5;user-select:text}
 #info h1{font-size:22px}#info h2{font-size:18px}
 .ov{position:fixed;inset:0;background:rgba(5,3,12,.8);display:none;align-items:center;justify-content:center;z-index:10;padding:16px}
-#adov{z-index:20;background:#000}
 .box{background:linear-gradient(180deg,#2d2742,#1f1b30);border:1px solid #4b4466;border-radius:20px;padding:20px 18px;width:100%;max-width:370px;max-height:92dvh;overflow:auto;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.6)}
 .box h2{margin:0 0 6px;font-size:24px;letter-spacing:.5px}
 .box p{margin:6px 0 10px;color:#cfcbe0;line-height:1.45}
@@ -70,7 +69,6 @@ html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% 30%,
 </p>
 </main>
 <div class="ov" id="modal"><div class="box" id="mbox"></div></div>
-<div class="ov" id="adov"><div class="box"><div class="big">📺</div><p id="adtxt"></p><div class="big" id="adcnt"></div><p style="font-size:12px">(This is a test ad)</p></div></div>
 
 <script>
 "use strict";
@@ -103,13 +101,8 @@ function snd(f,d,type,v){
 }
 function vib(ms){if(SV.sound&&navigator.vibrate)try{navigator.vibrate(ms)}catch(e){}}
 
-/* ---------- Ads (test placeholders) ----------
-   When you add real ads, call your ad SDK inside these two functions. */
+/* ---------- Ads ---------- */
 let adOpen=false;
-function adShow(txt,sec,cb){
-  adOpen=true;$("adov").style.display="flex";$("adtxt").textContent=txt;let n=sec;$("adcnt").textContent=n;
-  const it=setInterval(()=>{n--;$("adcnt").textContent=n;if(n<=0){clearInterval(it);$("adov").style.display="none";adOpen=false;cb();}},1000);
-}
 /* >>> PUT YOUR GOOGLE ADSENSE DETAILS HERE <<<
    publisherId: your AdSense publisher ID, like "ca-pub-1234567890123456"
    bannerSlot : (optional) ad unit ID of a banner you made in AdSense, like "1234567890"
